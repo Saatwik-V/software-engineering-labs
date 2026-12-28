@@ -26,6 +26,27 @@
 
 **Lab 7, fuzz testing.** Hypothesis generated inputs that crashed three functions in `gym_membership.py` on `None`, empty or malformed strings, division by zero, `nan` and `inf`. The functions were hardened and the 6 fuzz tests now pass.
 
+## Run the code
+
+Labs 5, 6 and 7 are the three with runnable code; the others are documents and recordings. You need Python 3.10 or newer. All commands below were run on Python 3.13 and give the results quoted in this README.
+
+```bash
+git clone https://github.com/Saatwik-V/se-labs-pes1ug24cs509.git && cd se-labs-pes1ug24cs509
+python3 -m venv .venv && source .venv/bin/activate
+pip install pytest pytest-cov hypothesis pylint bandit flake8
+```
+
+| Lab | Run from | Command | Expect |
+|---|---|---|---|
+| 5 | `Lab-5/` | `python wildlife_sightings.py` | the script's sightings summary |
+| 5 | `Lab-5/` | `pylint wildlife_sightings.py` and `flake8 wildlife_sightings.py` and `bandit wildlife_sightings.py` | Pylint 10.00/10, no Flake8 output, no Bandit findings |
+| 6 | `Lab-6/` | `pytest -q test_gym_membership.py` | 27 passed |
+| 6 | `Lab-6/` | `pytest -q CodeCoverageTest_gym_membership.py BranchCoverageTest_gym_membership.py --cov=gym_membership --cov-branch --cov-report=term-missing` | 42 passed, 100% statement and branch coverage of `gym_membership.py` |
+| 7 | `Lab-7/` | `pytest -q test_gym_membership.py` | 6 passed (Hypothesis generates the inputs) |
+| 7 | `Lab-7/` | `python gym_membership.py` | asks for a plan code such as `GOLD-12` (interactive) |
+
+Run each command from the folder named in the second column, because the tests import `gym_membership` from the folder they sit in. Lab 5 also lists its tools in [`Lab-5/requirements.txt`](Lab-5/requirements.txt), and the before and after reports in the same folder are the output of these tools.
+
 <details>
 <summary><code>ls</code>&nbsp; where the evidence is</summary>
 <br>
